@@ -60,6 +60,7 @@ EX = {
     'Half-kneeling dumbbell press': ('Kneel on one knee with the other foot forward, squeeze your glutes, and press the dumbbell overhead without arching your back.', 'half+kneeling+single+arm+dumbbell+press'),
     'Alt: Seated dumbbell press': ('Sit tall on a bench or chair with back support and press the dumbbells overhead. Use this in place of the half-kneeling press if kneeling is uncomfortable.', 'seated+dumbbell+shoulder+press+form'),
     'Incline push-up': ('Push-up with your hands on a bench, counter or step. Keep a straight body line from head to heels.', 'incline+push+up+form'),
+    'Dumbbell curl': ('Stand tall with a dumbbell in each hand, elbows pinned to your sides, and curl the weights up to your shoulders. Lower slowly without swinging.', 'dumbbell+bicep+curl+form'),
     'Farmer carry': ('Hold a heavy weight in each hand at your sides and walk tall with your shoulders back.', 'farmer+carry+dumbbell+form'),
     'Indoor bike, zone 2': (ZONE2, None),
     'Indoor bike': (ZONE2, None),
@@ -142,6 +143,7 @@ def upper_circuit(v, rounds, weights):
          ('Half-kneeling dumbbell press', '8 each arm'),
          ('Alt: Seated dumbbell press', '8 reps, instead of half-kneeling'),
          ('Incline push-up', '8–10 reps'),
+         ('Dumbbell curl', '10–12 reps'),
          ('Farmer carry', '30–40 steps'))
 
 
