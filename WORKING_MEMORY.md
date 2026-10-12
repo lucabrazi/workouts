@@ -27,7 +27,7 @@ Read [CLAUDE.md](CLAUDE.md) first for the editing rules, then this block. Update
 - **Repeating cycle:** User repeats the 28-day plan, so Week 1 now uses the Week 2 routine (core, upper, cardio, 2-round circuits) with Week 1's Toolkit lessons.
 - **Steppers:** The Mobility & Strength week picker is now a bar with ‹ Week › and ‹ Day › steppers; app.js setDay() fires a `daychange` event the day stepper listens to.
 - **Curls:** Added Dumbbell curl (10–12 reps) to the Thursday upper circuit in all four weeks. User chose to keep the plan's day order (the Toolkit lower/upper sessions are paired with cardio/strength days).
-- **Next task:** Wait for user instructions on upcoming workout features or UI tweaks. Open question: user can do regular push-ups; may want Incline push-up swapped for Push-up (renaming resets those ticks).
+- **Next task:** Wait for user instructions on upcoming workout features or UI tweaks. User can do regular push-ups but chose to keep Incline push-up for now (swapping would reset those ticks).
 
 ## TODO
 
