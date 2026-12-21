@@ -5,6 +5,7 @@ A lightweight, clean, and responsive web application to track weekly workout pro
 ## Routines
 
 - **[index.html](index.html):** Home page listing all routines.
+- **[winter-2027.html](winter-2027.html):** 2027 Winter, listed first. An 8-week plan: a Mobility Toolkit lesson at lunch Mon/Wed/Fri (each Toolkit week spread over two weeks), full-body strength circuits Tue/Thu nights, and moderate indoor cardio Mon/Wed/Sat nights from a pick-one menu. Generated: edit [scripts/build_winter_2027.py](scripts/build_winter_2027.py) and run `python scripts/build_winter_2027.py`.
 - **[bodyweight-rope.html](bodyweight-rope.html):** Bodyweight + Jump Rope week (Moderate/Extreme modes).
 - **[toolkit-week.html](toolkit-week.html):** Mobility & Strength, a 28-day Mobility Toolkit + Strength + Cardio plan. ‹ Week › and ‹ Day › steppers at the top move between weeks 1–4 and days; each week shows its own version of each day and links to that week's Skool lessons. This page is generated: edit [scripts/build_toolkit_week.py](scripts/build_toolkit_week.py) and run `python scripts/build_toolkit_week.py`.
 

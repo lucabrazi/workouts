@@ -9,7 +9,7 @@ Read this before changing anything. Then read [WORKING_MEMORY.md](WORKING_MEMORY
 3. **No build steps, bundlers, frameworks or npm.** Plain HTML, CSS and JS that open straight from disk (`file://`) and work on a static host.
 4. **Leave `greece.html`, `greeceV1.html` and `greeceV2.html` alone.** They are an unrelated trip planner that happens to live in this repo.
 5. **Don't break anyone's saved progress.** See [Saved progress](#saved-progress-read-before-touching-checkboxes). This is the easiest thing to break by accident.
-6. **Don't hand-edit `toolkit-week.html`.** It is generated. See [Mobility & Strength](#mobility--strength-generated-page).
+6. **Don't hand-edit `toolkit-week.html` or `winter-2027.html`.** They are generated. See [Mobility & Strength](#mobility--strength-generated-page).
 7. **Verify in a real browser before committing.** See [Verifying changes](#verifying-changes).
 8. Keep the layout simple and readable on a phone. Most use is on an iPhone.
 
@@ -21,6 +21,9 @@ Read this before changing anything. Then read [WORKING_MEMORY.md](WORKING_MEMORY
 | `bodyweight-rope.html` | Routine "Bodyweight + Jump Rope". Hand-written. Has Moderate/Extreme modes. |
 | `toolkit-week.html` | Routine "Mobility & Strength" (listed first on the home page): 28-day Mobility Toolkit + Strength + Cardio. **Generated**; don't edit. The filename predates the rename; keep it so links and saved progress keep working. |
 | `scripts/build_toolkit_week.py` | Builds `toolkit-week.html`. Edit the Toolkit plan here. |
+| `winter-2027.html` | Routine "2027 Winter" (listed first on the home page): 8-week plan, with Toolkit lessons at lunch Mon/Wed/Fri, circuits Tue/Thu, and cardio Mon/Wed/Sat. **Generated**; don't edit. |
+| `scripts/build_winter_2027.py` | Builds `winter-2027.html`. Prefix `winter-2027-cb-`, week saved under `winter-2027-week`. Same structure as the Toolkit script (week variants, steppers, `data-key`s), but 8 weeks: plan weeks 2n−1 and 2n use Toolkit Week n, lessons 1–3 then 4–6. |
+| `scripts/plan_common.py` | Shared by the build scripts: Skool `TOOLKIT` lesson ids, `e()`, `slug()`, and the modal markup copied from `bodyweight-rope.html`. |
 | `styles.css` | Shared styles for every page. |
 | `app.js` | Shared behaviour for every routine page (views, rounds, modes, popups, saving, reset). |
 | `WORKING_MEMORY.md` | Current state, history, TODOs. Update it at the end of a session. |
@@ -68,7 +71,7 @@ Ticks are saved in `localStorage`. All pages share one origin, so every routine 
 | Scheme | Used by | Key | What breaks it |
 |---|---|---|---|
 | **By position** (checkbox has no `data-key`) | `bodyweight-rope.html` (prefix defaults to `workout-cb-`) | `workout-cb-<n>`, where n is the checkbox's position on the page *after* rounds are built | Adding, removing or reordering **any** checkbox shifts every tick after it onto the wrong exercise. |
-| **By name** (checkbox has `data-key`) | `toolkit-week.html` (prefix `toolkit-cb-`) | `toolkit-cb-<data-key>-r<round>` | Renaming a `data-key`. Ticks under the old key are just lost. |
+| **By name** (checkbox has `data-key`) | `toolkit-week.html` (prefix `toolkit-cb-`), `winter-2027.html` (prefix `winter-2027-cb-`) | `toolkit-cb-<data-key>-r<round>` | Renaming a `data-key`. Ticks under the old key are just lost. |
 
 Rules:
 - **New routines must use `data-key` on every checkbox** (unique per page, e.g. `monday-core-dead-bug`). Don't add new position-based pages.
@@ -86,7 +89,7 @@ Rules:
 3. Check it in the browser, then commit the script and the HTML together.
 
 What's in the script:
-- `TOOLKIT`: Skool lesson title and `md=` id for each week (1–4) and Toolkit day (1–6). The links go to the user's Skool "Moves Method" classroom. Skool needs a login, so the app can only link to lessons, not show them.
+- `TOOLKIT` (in `scripts/plan_common.py`): Skool lesson title and `md=` id for each week (1–4) and Toolkit day (1–6). The links go to the user's Skool "Moves Method" classroom. Skool needs a login, so the app can only link to lessons, not show them.
 - `EX`: exercise library (description and YouTube search query), shared across all weeks.
 - `W23`: per-week numbers for Weeks 1–3 (rounds, bike minutes, rope intervals). Week 1 is a copy of Week 2.
 - `build(day, week)`: what each day looks like in each week. Weeks 1–3 share a layout, and Week 4 has its own reordered layout. The user repeats the 28-day cycle, so Week 1 deliberately uses the Week 2 routine (2-round circuits) instead of the original plan's "Toolkit only"; "Start next week" wraps Week 4 back to Week 1.
