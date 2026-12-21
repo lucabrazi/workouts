@@ -7,7 +7,8 @@ The plan:
 - Lunch Mon/Wed/Fri (work-from-home days, ~20 min): one Mobility Toolkit lesson. Each Toolkit week is
   spread over two plan weeks (lessons 1–3, then 4–6), so the cycle is 8 weeks.
 - Tue and Thu nights: full-body circuits (strength + moderate cardio), on days without a Toolkit lesson.
-  Across the week they cover squat, hinge, push, vertical and horizontal pull, carry and core. No overhead
+  Across the week they cover squat, hinge, push, vertical and horizontal pull, carry and core
+  (dead bug + side plank Tue, suitcase carry + bird dog Thu). No overhead
   pressing: the Toolkit already works the shoulders at every lesson.
 - Mon, Wed and Sat nights: 30–60 min of moderate cardio picked from a menu; the bike on no more than 2 of the 3.
 - Fri and Sun nights: rest.
@@ -37,6 +38,8 @@ EX = {
     'Push-up': ('Hands under your shoulders, body in a straight line from head to heels. Lower until your chest is a fist above the floor, then press up. Too hard? Put your hands on the bench.', 'push+up+proper+form'),
     'Goblet squat': ('Hold a kettlebell at your chest and squat down between your knees, chest up, then stand.', 'kettlebell+goblet+squat+form'),
     'Kettlebell swing': ('Hinge at the hips and hike the kettlebell back between your legs, then snap your hips forward to swing it to chest height. The power comes from your hips, not your arms.', 'kettlebell+swing+form+beginner'),
+    'Side plank': ('Support yourself on one forearm and the side of your feet, keeping a straight line from head to heels. Knees down if it hurts your shoulder.', 'side+plank+form'),
+    'Bird dog': ('On hands and knees, extend the opposite arm and leg, hold for 2 seconds without rotating your hips, then return.', 'bird+dog+exercise+form'),
     'Dead bug': ('Lie on your back, arms up and knees over hips. Slowly lower the opposite arm and leg while keeping your lower back pressed into the floor.', 'dead+bug+exercise+form'),
     'Bike, brisk': ('Pedal at a brisk but steady pace, where you can still speak in short sentences. Not a sprint.', None),
     'One-arm dumbbell row': ('Brace one hand and knee on the bench, keep your back flat, and pull the dumbbell toward your hip. Lower it slowly.', 'one+arm+dumbbell+row+bench+form'),
@@ -53,15 +56,15 @@ EX = {
 # Per-block numbers. Block 1 = weeks 1–2 (Toolkit Week 1), block 2 = weeks 3–4, and so on.
 BLOCK = {
     1: dict(rounds='3 Rounds', pull='3–5 reps', push='8–10 reps', squat='10 reps', swing='15 reps',
-            bench='10 reps', row='10 each side', rdl='10 reps', carry='20 steps each hand', short='30 min', long='45 min'),
+            bench='10 reps', row='10 each side', rdl='10 reps', carry='20 steps each hand', plank='20–30 sec each side', short='30 min', long='45 min'),
     2: dict(rounds='3 Rounds', pull='4–6 reps', push='10–12 reps', squat='12 reps', swing='15 reps',
             bench='10 reps, heavier', row='10 each side, heavier', rdl='10 reps, heavier', carry='20 steps each hand',
-            short='35 min', long='50 min'),
+            plank='25–30 sec each side', short='35 min', long='50 min'),
     3: dict(rounds='3 Rounds', pull='5–7 reps', push='12–15 reps', squat='12 reps, heavier', swing='20 reps',
-            bench='12 reps', row='12 each side', rdl='12 reps', carry='25 steps each hand', short='40 min', long='55 min'),
+            bench='12 reps', row='12 each side', rdl='12 reps', carry='25 steps each hand', plank='30–35 sec each side', short='40 min', long='55 min'),
     4: dict(rounds='3–4 Rounds', pull='6–8 reps', push='15 reps', squat='12 reps, heavier', swing='20 reps, heavier',
             bench='12 reps, heavier', row='12 each side, heavier', rdl='12 reps, heavier', carry='25 steps each hand',
-            short='45 min', long='60 min'),
+            plank='30–40 sec each side', short='45 min', long='60 min'),
 }
 
 
@@ -168,6 +171,7 @@ def build(day, week):
             ('Goblet squat', b['squat']),
             ('Kettlebell swing', b['swing']),
             ('Dead bug', '8 each side, slow'),
+            ('Side plank', b['plank']),
             ('Bike, brisk', '2 min')])
         return 'Circuit A', f'Circuit A (squat, push, pull), {b["rounds"].lower()}', v
     if day == 'thursday':
@@ -177,6 +181,7 @@ def build(day, week):
             ('One-arm dumbbell row', b['row']),
             ('Dumbbell Romanian deadlift', b['rdl']),
             ('Suitcase carry', b['carry']),
+            ('Bird dog', '8 each side, 2-sec hold'),
             ('Bike, brisk', '2 min')])
         if b['rounds'] != '3 Rounds':
             v.note('Do the 4th round only if the first three felt solid.')
@@ -294,7 +299,7 @@ page = f'''<!DOCTYPE html>
             <h1>Notes</h1>
             <ul class="overview-list notes-list" style="margin-top: 15px;">
                 <li>Lunch on Mon, Wed and Fri: one Mobility Toolkit lesson. Each Toolkit week takes two weeks here (lessons 1–3, then 4–6), so the whole plan is 8 weeks.</li>
-                <li>Tue and Thu nights are full-body circuits, on days without a Toolkit lesson. Between them they cover squats, hinges, push-ups and presses, pull-ups and rows, carries and core. There's no overhead pressing because the Toolkit already works your shoulders at every lesson.</li>
+                <li>Tue and Thu nights are full-body circuits, on days without a Toolkit lesson. Between them they cover squats, hinges, push-ups and presses, pull-ups and rows, carries, and core (dead bugs and side planks Tuesday, suitcase carries and bird dogs Thursday). There's no overhead pressing because the Toolkit already works your shoulders at every lesson.</li>
                 <li>All cardio is moderate: you should be able to talk in sentences. Nothing is all-out. Use the bike on no more than 2 of the 3 cardio nights.</li>
                 <li>Circuits stay at 3 rounds and get harder through reps and weight. Weeks 7–8 allow an optional 4th round.</li>
                 <li>{e(ZONE2)}</li>
