@@ -20,3 +20,5 @@
 **/*.njsproj
 **/*.sln
 **/*.swp
+
+__pycache__/
