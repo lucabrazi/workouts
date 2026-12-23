@@ -152,7 +152,7 @@ def circuit(v, name, equipment, rounds, items, travel=None):
     v.equipment(equipment)
     if travel:
         v.note(travel)
-    v.heading('Warm-up, about 5 min')
+    v.heading('Warm-up, about 3 min')
     v.ul(('March in place', '1 min'),
          ('Arm circles', '10 each way'),
          ('Cat-cow', '8 reps'),
