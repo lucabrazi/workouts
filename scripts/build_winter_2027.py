@@ -33,11 +33,11 @@ WEEKS = 8
 YT = 'https://www.youtube.com/results?search_query='
 ZONE2 = 'Zone 2: an easy pace where you can talk in full sentences, at 80–90 rpm on the bike.'
 EX = {
-    'Bodyweight warm-up': ('March in place, then arm circles, cat-cow, a few scapular pulls on the bar and 5 easy push-ups with your hands on the bench.', None),
-    'Pull-up': ("Hang from the bar, hands just wider than your shoulders, palms facing away. Pull until your chin clears the bar, then lower all the way under control. Can't hit the reps? Jump up and lower slowly for 3–5 seconds instead.", 'pull+up+form+beginner'),
+    'Bodyweight warm-up': ('March in place, then arm circles, cat-cow, a few scapular pulls on the bar and 5 easy push-ups with your hands on the bench (a table or the bed when traveling).', None),
+    'Pull-up': ("Hang from the bar, hands just wider than your shoulders, palms facing away. Pull until your chin clears the bar, then lower all the way under control. Can't hit the reps? Jump up and lower slowly for 3–5 seconds instead. No bar? Do table rows: lie under a sturdy table, grip the edge, keep your body straight and pull your chest up to it.", 'pull+up+form+beginner'),
     'Chin-up': ("Hang from the bar, hands shoulder-width apart, palms facing you. Pull until your chin clears the bar, then lower all the way under control. Can't hit the reps? Jump up and lower slowly for 3–5 seconds instead.", 'chin+up+form'),
     'Push-up': ('Hands under your shoulders, body in a straight line from head to heels. Lower until your chest is a fist above the floor, then press up. Too hard? Put your hands on the bench.', 'push+up+proper+form'),
-    'Bench dip': ('Hands on the edge of the bench behind you, legs out in front. Bend your elbows to lower until your upper arms are level with the floor, then press up. Bend your knees to make it easier. Stop short if your shoulders complain.', 'bench+dip+form'),
+    'Bench dip': ('Hands on the edge of the bench behind you, legs out in front. Bend your elbows to lower until your upper arms are level with the floor, then press up. Bend your knees to make it easier. Stop short if your shoulders complain. No bench? Use a sturdy chair or the edge of the bed.', 'bench+dip+form'),
     'Mountain climbers': ('Hold a high plank and drive your knees toward your chest one at a time, at a steady pace you can keep up. Keep your hips level.', 'mountain+climbers+form'),
     'Jumping jacks': ('Jump your feet out as your arms go overhead, then back in. Steady pace. Low impact: step one foot out at a time instead.', 'jumping+jacks+low+impact'),
     'Side plank': ('Support yourself on one forearm and the side of your feet, keeping a straight line from head to heels. Knees down if it hurts your shoulder.', 'side+plank+form'),
@@ -136,14 +136,19 @@ def cardio(v, minutes):
     v.ul(('Bike + floor mix', minutes))
 
 
+TRAVEL = ('<strong>Traveling?</strong> No equipment needed: do table rows instead of pull-ups (lie under a sturdy '
+          'table, grip the edge and pull your chest up to it), and dips off a sturdy chair or the edge of the bed. '
+          'Everything else stays the same.')
 SORE = '<strong>Sore or tired?</strong> Do one round fewer. Skip pull-ups or chin-ups if your elbows or shoulders complain.'
 REST = ('<strong>Rest:</strong> move from one exercise to the next with little rest; '
         '1–2 min between rounds. Pick weights you could lift 2–3 more times.')
 
 
-def circuit(v, name, equipment, rounds, items):
+def circuit(v, name, equipment, rounds, items, travel=None):
     v.heading(f'Tonight: {name}')
     v.equipment(equipment)
+    if travel:
+        v.note(travel)
     v.ul(('Bodyweight warm-up', '5 min'))
     v.note(SORE)
     v.heading('Circuit', rounds)
@@ -165,13 +170,13 @@ def build(day, week):
         cardio(v, b['short'])
         return 'Toolkit + Cardio', f'Toolkit Day {n} at lunch; cardio {b["short"]}', v
     if day == 'tuesday':
-        circuit(v, 'Circuit A — Push, Pull, Core', 'Pull-up bar, bench', b['rounds'], [
+        circuit(v, 'Circuit A — Push, Pull, Core', 'Pull-up bar, bench (none when traveling)', b['rounds'], [
             ('Pull-up', b['pull']),
             ('Push-up', b['push']),
             ('Bench dip', b['dip']),
             ('Dead bug', '8 each side, slow'),
             ('Side plank', b['plank']),
-            ('Mountain climbers', b['move'])])
+            ('Mountain climbers', b['move'])], travel=TRAVEL)
         return 'Circuit A', f'Circuit A (push, pull, core), {b["rounds"].lower()}', v
     if day == 'thursday':
         circuit(v, 'Circuit B — Press, Row, Carry', 'Pull-up bar, bench, dumbbells, kettlebell', b['rounds'], [
@@ -297,7 +302,7 @@ page = f'''<!DOCTYPE html>
             <h1>Notes</h1>
             <ul class="overview-list notes-list" style="margin-top: 15px;">
                 <li>Lunch on Mon, Wed and Fri: one Mobility Toolkit lesson. Each Toolkit week takes two weeks here (lessons 1–3, then 4–6), so the whole plan is 8 weeks.</li>
-                <li>Tue and Thu nights are upper-body and core circuits, on days without a Toolkit lesson. They cover push-ups, dips and presses, pull-ups and rows, carries, and core (dead bugs and side planks Tuesday, suitcase carries and bird dogs Thursday). No squats, hinges or deadlifts, because the Toolkit lessons already work your legs and hips, and no bike: mountain climbers and jumping jacks keep your heart rate up. There's no overhead pressing because the Toolkit already works your shoulders at every lesson.</li>
+                <li>Tue and Thu nights are upper-body and core circuits, on days without a Toolkit lesson. They cover push-ups, dips and presses, pull-ups and rows, carries, and core (dead bugs and side planks Tuesday, suitcase carries and bird dogs Thursday). Tuesday needs no equipment when you're traveling: table rows for pull-ups, chair dips for bench dips. No squats, hinges or deadlifts, because the Toolkit lessons already work your legs and hips, and no bike: mountain climbers and jumping jacks keep your heart rate up. There's no overhead pressing because the Toolkit already works your shoulders at every lesson.</li>
                 <li>All cardio is moderate: you should be able to talk in sentences. Nothing is all-out. Use the bike on no more than 2 of the 3 cardio nights.</li>
                 <li>Circuits stay at 3 rounds and get harder through reps and weight. Weeks 7–8 allow an optional 4th round.</li>
                 <li>{e(ZONE2)}</li>
