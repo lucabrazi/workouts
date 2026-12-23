@@ -33,7 +33,11 @@ WEEKS = 8
 YT = 'https://www.youtube.com/results?search_query='
 ZONE2 = 'Zone 2: an easy pace where you can talk in full sentences, at 80–90 rpm on the bike.'
 EX = {
-    'Bodyweight warm-up': ('March in place, then arm circles, cat-cow, a few scapular pulls on the bar and 5 easy push-ups with your hands on the bench (a table or the bed when traveling).', None),
+    'March in place': ('March on the spot, swinging your arms, to get warm.', None),
+    'Arm circles': ('Arms out to the sides. Start with small circles and make them bigger, forward and then backward.', 'arm+circles+warm+up'),
+    'Cat-cow': ('On hands and knees, round your back up toward the ceiling, then let it sag as you lift your chest. Move slowly with your breath.', 'cat+cow+stretch'),
+    'Scapular pull': ('Hang from the bar with straight arms and pull your shoulder blades down and together so you rise an inch, then relax. No bar? Do scapular push-ups: in a plank, let your chest sink between your shoulder blades, then push them apart.', 'scapular+pull+up'),
+    'Incline push-up': ('Easy push-ups with your hands on the bench (a table or the bed when traveling).', 'incline+push+up+form'),
     'Pull-up': ("Hang from the bar, hands just wider than your shoulders, palms facing away. Pull until your chin clears the bar, then lower all the way under control. Can't hit the reps? Jump up and lower slowly for 3–5 seconds instead. No bar? Do table rows: lie under a sturdy table, grip the edge, keep your body straight and pull your chest up to it.", 'pull+up+form+beginner'),
     'Chin-up': ("Hang from the bar, hands shoulder-width apart, palms facing you. Pull until your chin clears the bar, then lower all the way under control. Can't hit the reps? Jump up and lower slowly for 3–5 seconds instead.", 'chin+up+form'),
     'Push-up': ('Hands under your shoulders, body in a straight line from head to heels. Lower until your chest is a fist above the floor, then press up. Too hard? Put your hands on the bench.', 'push+up+proper+form'),
@@ -137,7 +141,8 @@ def cardio(v, minutes):
 
 
 TRAVEL = ('<strong>Traveling?</strong> No equipment needed: do table rows instead of pull-ups (lie under a sturdy '
-          'table, grip the edge and pull your chest up to it), and dips off a sturdy chair or the edge of the bed. '
+          'table, grip the edge and pull your chest up to it), dips off a sturdy chair or the edge of the bed, '
+          'and scapular push-ups in the warm-up. '
           'Everything else stays the same.')
 SORE = '<strong>Sore or tired?</strong> Do one round fewer. Skip pull-ups or chin-ups if your elbows or shoulders complain.'
 REST = ('<strong>Rest:</strong> move from one exercise to the next with little rest; '
@@ -149,7 +154,12 @@ def circuit(v, name, equipment, rounds, items, travel=None):
     v.equipment(equipment)
     if travel:
         v.note(travel)
-    v.ul(('Bodyweight warm-up', '5 min'))
+    v.heading('Warm-up, about 5 min')
+    v.ul(('March in place', '1 min'),
+         ('Arm circles', '10 each way'),
+         ('Cat-cow', '8 reps'),
+         ('Scapular pull', '8 reps'),
+         ('Incline push-up', '5 easy'))
     v.note(SORE)
     v.heading('Circuit', rounds)
     v.note(REST)
